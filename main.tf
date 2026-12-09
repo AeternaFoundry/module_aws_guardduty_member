@@ -8,5 +8,13 @@ resource "aws_guardduty_member" "guardduty_members" {
   invitation_message         = each.value.invitation_message
   invite                     = each.value.invite
   region                     = each.value.region
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      update = timeouts.value.update
+    }
+  }
 }
 
